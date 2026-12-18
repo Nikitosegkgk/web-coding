@@ -321,7 +321,7 @@ async function fetchForecastData(latitude, longitude) {
       "sunrise",
       "sunset",
     ].join(","),
-    hourly: "temperature_2m,relative_humidity_2m",
+    hourly: "temperature_2m,relative_humidity_2m,precipitation_probability,precipitation,weather_code",
     wind_speed_unit: "ms",
     timezone: "auto",
     forecast_days: "5",
@@ -343,13 +343,15 @@ function searchMyLocation() {
   showStatus("Определяем местоположение…", "loading");
 
   navigator.geolocation.getCurrentPosition(
-    (position) => {
-      geocodeRequestId++;
-      showForecastForPlace({
-        name: "Моё местоположение",
-        latitude: position.coords.latitude,
-        longitude: position.coords.longitude,
-      });
+    async (position) => {
+      geocodeRequestId++; // отменяем незавершённый поиск по тексту
+      const { latitude, longitude } = position.coords;
+
+      showStatus("Определяем город…", "loading");
+      const place = await reverseGeocode(latitude, longitude);
+
+      if (place.name !== "Моё местоположение") cityInput.value = place.name;
+      await showForecastForPlace({ ...place, latitude, longitude });
     },
     (error) => {
       console.warn("Geolocation:", error.message);
@@ -357,6 +359,38 @@ function searchMyLocation() {
     },
     { timeout: 10000 }
   );
+}
+
+// Координаты → название города.
+// Open-Meteo reverse-геокодинг не умеет, поэтому BigDataCloud
+// (бесплатный клиентский endpoint, без API-ключа).
+async function reverseGeocode(latitude, longitude) {
+  try {
+    const params = new URLSearchParams({
+      latitude,
+      longitude,
+      localityLanguage: "ru",
+    });
+
+    const response = await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?${params}`);
+    if (!response.ok) throw new Error("Reverse geocode HTTP " + response.status);
+
+    const data = await response.json();
+
+    // "город Екатеринбург" → "Екатеринбург"
+    const rawName = data.city || data.locality || data.principalSubdivision || "";
+    const name = rawName.replace(/^город\s+/i, "").trim();
+
+    return {
+      name: name || "Моё местоположение",
+      admin1: data.principalSubdivision && data.principalSubdivision !== name ? data.principalSubdivision : "",
+      country: data.countryName || "",
+    };
+  } catch (error) {
+    console.warn("Reverse geocode:", error);
+    // Не смогли узнать название — погоду всё равно покажем
+    return { name: "Моё местоположение", admin1: "", country: "" };
+  }
 }
 
 // ── Отрисовка текущей погоды и прогноза ─────────────────
@@ -452,10 +486,15 @@ function buildDays(data) {
   }));
 }
 
-// Почасовые температуры, сгруппированные по датам: Map("2026-12-18" → [{hour, temp}, ...])
+// Почасовые данные, сгруппированные по датам:
+// Map("2026-12-18" → [{hour, temp, precipProb, precip, code}, ...])
 function groupHourlyByDate(hourly) {
   const result = new Map();
   if (!hourly || !hourly.time || !hourly.temperature_2m) return result;
+
+  const probs = hourly.precipitation_probability || [];
+  const amounts = hourly.precipitation || [];
+  const codes = hourly.weather_code || [];
 
   hourly.time.forEach((timestamp, i) => {
     const temp = hourly.temperature_2m[i];
@@ -465,7 +504,13 @@ function groupHourlyByDate(hourly) {
     const hour = Number(timestamp.slice(11, 13));
 
     if (!result.has(date)) result.set(date, []);
-    result.get(date).push({ hour, temp });
+    result.get(date).push({
+      hour,
+      temp,
+      precipProb: probs[i] != null ? probs[i] : 0,
+      precip: amounts[i] != null ? amounts[i] : 0,
+      code: codes[i] != null ? codes[i] : null,
+    });
   });
 
   result.forEach((list) => list.sort((a, b) => a.hour - b.hour));
@@ -608,7 +653,7 @@ function renderHourlyChart(day) {
 
   const unitLabel = document.createElement("span");
   unitLabel.className = "hourly-unit";
-  unitLabel.textContent = "°" + temperatureUnit;
+  unitLabel.textContent = `°${temperatureUnit} · осадки, %`;
   head.append(title, unitLabel);
 
   const scroll = document.createElement("div");
@@ -627,11 +672,11 @@ function buildHourlyChartMarkup(day) {
 
   // Геометрия графика в координатах viewBox
   const W = 460;
-  const H = 176;
+  const H = 206;
   const left = 22;
   const right = 16;
   const top = 26;
-  const bottom = 32;
+  const bottom = 70; // место под подписи часов, иконки погоды и осадки
   const plotW = W - left - right;
   const plotH = H - top - bottom;
   const baseY = top + plotH;
@@ -685,6 +730,18 @@ function buildHourlyChartMarkup(day) {
     parts.push(`<line class="chart-grid" x1="${left}" y1="${y}" x2="${W - right}" y2="${y}"/>`);
   });
 
+  // Столбики вероятности осадков (растут вверх от baseY)
+  const MAX_BAR = 32;
+  hourly.forEach((point, i) => {
+    const prob = Math.max(0, Math.min(100, point.precipProb || 0));
+    const barH = (prob / 100) * MAX_BAR;
+    if (barH < 1) return;
+    const x = points[i][0];
+    parts.push(
+      `<rect class="chart-precip-bar" x="${(x - 2.5).toFixed(1)}" y="${(baseY - barH).toFixed(1)}" width="5" height="${barH.toFixed(1)}" rx="2.2"/>`
+    );
+  });
+
   // Вертикальная пунктирная линия «сейчас»
   if (nowIndex !== -1) {
     const nx = points[nowIndex][0].toFixed(1);
@@ -694,7 +751,7 @@ function buildHourlyChartMarkup(day) {
   parts.push(`<path class="chart-area" d="${areaPath}"/>`);
   parts.push(`<path class="chart-line" d="${linePath}"/>`);
 
-  // Точки и подписи каждые 3 часа
+  // Точки; каждые 3 часа — температура, время, иконка погоды и вероятность осадков
   hourly.forEach((point, i) => {
     const [x, y] = points[i];
     const isNow = i === nowIndex;
@@ -707,12 +764,24 @@ function buildHourlyChartMarkup(day) {
         `<text class="chart-temp-label" x="${x.toFixed(1)}" y="${(y - 10).toFixed(1)}">${formatChartTemp(values[i])}</text>`
       );
       parts.push(
-        `<text class="chart-hour-label" x="${x.toFixed(1)}" y="${baseY + 18}">${String(point.hour).padStart(2, "0")}:00</text>`
+        `<text class="chart-hour-label" x="${x.toFixed(1)}" y="${baseY + 15}">${String(point.hour).padStart(2, "0")}:00</text>`
+      );
+
+      if (point.code != null) {
+        const icon = describeWeather(point.code).icon;
+        parts.push(
+          `<text class="chart-icon" x="${x.toFixed(1)}" y="${baseY + 38}" text-anchor="middle" dominant-baseline="central">${icon}</text>`
+        );
+      }
+
+      const prob = Math.round(point.precipProb || 0);
+      parts.push(
+        `<text class="chart-precip-label${prob > 0 ? " has-precip" : ""}" x="${x.toFixed(1)}" y="${baseY + 58}">${prob}%</text>`
       );
     }
   });
 
-  const ariaLabel = `График температуры по часам: ${formatFullDate(day.dateStr)}`;
+  const ariaLabel = `График температуры и осадков по часам: ${formatFullDate(day.dateStr)}`;
 
   return (
     `<svg class="hourly-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${ariaLabel}">` +

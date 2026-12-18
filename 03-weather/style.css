@@ -611,7 +611,8 @@ h1 {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 10px;
+  flex-wrap: wrap;
+  gap: 4px 10px;
   margin-bottom: 8px;
 }
 
@@ -698,6 +699,26 @@ h1 {
   font-family: inherit;
   font-size: 10px;
   text-anchor: middle;
+}
+
+.hourly-chart .chart-icon {
+  font-size: 15px;
+}
+
+.hourly-chart .chart-precip-bar {
+  fill: rgba(129, 140, 248, 0.55);
+}
+
+.hourly-chart .chart-precip-label {
+  fill: var(--faint);
+  font-family: inherit;
+  font-size: 10px;
+  text-anchor: middle;
+}
+
+.hourly-chart .chart-precip-label.has-precip {
+  fill: #a5b4fc;
+  font-weight: 700;
 }
 
 /* ── Футер ─────────────────────────────── */

@@ -1,0 +1,575 @@
+/* ── Палитра: тёмная тема (по умолчанию) ────────────────
+   Все цвета собраны в переменные, чтобы темы менялись
+   одной строкой: <html data-theme="light">. */
+
+:root {
+  color-scheme: dark;
+  --bg: radial-gradient(circle at top left, #1e293b, #0b1120 65%);
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --faint: #64748b;
+
+  --app-bg: rgba(30, 41, 59, 0.72);
+  --app-border: rgba(148, 163, 184, 0.16);
+  --app-shadow: 0 26px 70px rgba(0, 0, 0, 0.5);
+
+  --badge-text: #7dd3fc;
+  --badge-bg: rgba(56, 189, 248, 0.12);
+  --badge-border: rgba(56, 189, 248, 0.3);
+
+  --chip-bg: rgba(148, 163, 184, 0.12);
+  --chip-text: #cbd5e1;
+
+  --input-bg: rgba(15, 23, 42, 0.7);
+  --input-border: rgba(148, 163, 184, 0.25);
+  --input-text: #f1f5f9;
+  --placeholder: #64748b;
+
+  --accent: #38bdf8;
+  --accent-2: #818cf8;
+  --accent-ink: #0b1120;
+  --focus-ring: rgba(56, 189, 248, 0.18);
+
+  --item-bg: rgba(15, 23, 42, 0.55);
+  --item-border: rgba(148, 163, 184, 0.12);
+
+  --done: #64748b;
+  --del: #64748b;
+  --del-hover: #f87171;
+  --del-hover-bg: rgba(248, 113, 113, 0.12);
+
+  --divider: rgba(148, 163, 184, 0.12);
+  --scrollbar: rgba(148, 163, 184, 0.35);
+
+  --due: #7dd3fc;
+  --warn: #fbbf24;
+  --danger: #f87171;
+}
+
+/* ── Светлая тема ─────────────────────────────────────── */
+
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: radial-gradient(circle at top left, #dbeafe, #f8fafc 65%);
+  --text: #1e293b;
+  --muted: #64748b;
+  --faint: #94a3b8;
+
+  --app-bg: rgba(255, 255, 255, 0.85);
+  --app-border: rgba(15, 23, 42, 0.08);
+  --app-shadow: 0 26px 70px rgba(15, 23, 42, 0.15);
+
+  --badge-text: #0369a1;
+  --badge-bg: rgba(14, 165, 233, 0.1);
+  --badge-border: rgba(14, 165, 233, 0.3);
+
+  --chip-bg: rgba(15, 23, 42, 0.06);
+  --chip-text: #475569;
+
+  --input-bg: #ffffff;
+  --input-border: rgba(15, 23, 42, 0.15);
+  --input-text: #0f172a;
+  --placeholder: #94a3b8;
+
+  --accent: #0ea5e9;
+  --accent-2: #6366f1;
+  --accent-ink: #0b1120;
+  --focus-ring: rgba(14, 165, 233, 0.2);
+
+  --item-bg: rgba(255, 255, 255, 0.9);
+  --item-border: rgba(15, 23, 42, 0.08);
+
+  --done: #94a3b8;
+  --del: #94a3b8;
+  --del-hover: #ef4444;
+  --del-hover-bg: rgba(239, 68, 68, 0.1);
+
+  --divider: rgba(15, 23, 42, 0.08);
+  --scrollbar: rgba(15, 23, 42, 0.2);
+
+  --due: #0369a1;
+  --warn: #d97706;
+  --danger: #dc2626;
+}
+
+/* ── База ─────────────────────────────────────────────── */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.app {
+  width: 100%;
+  max-width: 560px;
+  padding: 34px 32px 26px;
+  border-radius: 22px;
+  background: var(--app-bg);
+  border: 1px solid var(--app-border);
+  box-shadow: var(--app-shadow);
+  backdrop-filter: blur(12px);
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+/* ── Шапка ─────────────────────────────── */
+
+.app-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.badge {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--badge-text);
+  background: var(--badge-bg);
+  border: 1px solid var(--badge-border);
+}
+
+h1 {
+  font-size: 32px;
+  line-height: 1.1;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.remaining {
+  padding: 6px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  color: var(--chip-text);
+  background: var(--chip-bg);
+  white-space: nowrap;
+}
+
+.theme-btn {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  line-height: 1;
+  background: transparent;
+  border: 1px solid var(--input-border);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.theme-btn:hover {
+  background: var(--chip-bg);
+  transform: rotate(12deg);
+}
+
+/* ── Форма добавления ─────────────────── */
+
+.todo-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.todo-main {
+  display: flex;
+  gap: 10px;
+}
+
+.todo-input {
+  flex: 1;
+  min-width: 0;
+  padding: 13px 16px;
+  font-size: 15px;
+  color: var(--input-text);
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  border-radius: 12px;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.todo-input::placeholder {
+  color: var(--placeholder);
+}
+
+.todo-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+/* Поле «Срок сдачи» */
+.due-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.due-label {
+  white-space: nowrap;
+}
+
+.due-input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 12px;
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--input-text);
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  border-radius: 10px;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.due-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+.add-btn {
+  padding: 0 22px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--accent-ink);
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  white-space: nowrap;
+}
+
+.add-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(56, 189, 248, 0.3);
+}
+
+.add-btn:active {
+  transform: translateY(0);
+}
+
+/* ── Фильтры ───────────────────────────── */
+
+.filters {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.filter-btn {
+  padding: 7px 14px;
+  font-size: 13px;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid var(--input-border);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.filter-btn:hover {
+  color: var(--text);
+  border-color: var(--muted);
+}
+
+.filter-btn.active {
+  color: var(--accent-ink);
+  font-weight: 600;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+/* ── Список ────────────────────────────── */
+
+.todo-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 380px;
+  overflow-y: auto;
+  padding-right: 4px;
+  margin-bottom: 14px;
+}
+
+.todo-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.todo-list::-webkit-scrollbar-thumb {
+  background: var(--scrollbar);
+  border-radius: 999px;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--item-bg);
+  border: 1px solid var(--item-border);
+  animation: appear 0.18s ease;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Свой чекбокс */
+.todo-check {
+  appearance: none;
+  -webkit-appearance: none;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  border: 2px solid var(--del);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: all 0.15s ease;
+}
+
+.todo-check:hover {
+  border-color: var(--accent);
+}
+
+.todo-check:checked {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.todo-check:checked::after {
+  content: "";
+  width: 5px;
+  height: 9px;
+  border: solid var(--accent-ink);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg) translate(-1px, -1px);
+}
+
+.todo-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.todo-text {
+  font-size: 15px;
+  line-height: 1.4;
+  word-break: break-word;
+  cursor: text;
+  transition: color 0.15s ease;
+}
+
+.todo-item.done .todo-text {
+  color: var(--done);
+  text-decoration: line-through;
+}
+
+/* Бейдж срока: цвет зависит от срочности */
+.todo-due {
+  width: fit-content;
+  max-width: 100%;
+  padding: 2px 6px;
+  margin-left: -6px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  line-height: 1.35;
+  color: var(--due);
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.todo-due:hover {
+  background: var(--chip-bg);
+}
+
+.todo-due.soon {
+  color: var(--warn);
+}
+
+.todo-due.overdue {
+  color: var(--danger);
+}
+
+.todo-item.done .todo-due {
+  color: var(--faint);
+}
+
+/* Кнопка «+ добавить срок» у задач без дедлайна */
+.add-due-btn {
+  width: fit-content;
+  padding: 2px 6px;
+  margin-left: -6px;
+  font-family: inherit;
+  font-size: 12.5px;
+  color: var(--faint);
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+
+.add-due-btn:hover {
+  color: var(--accent);
+  background: var(--chip-bg);
+}
+
+/* Поле редактирования (появляется по двойному клику) */
+.edit-input {
+  width: 100%;
+  min-width: 0;
+  padding: 6px 10px;
+  font: inherit;
+  font-size: 15px;
+  color: var(--input-text);
+  background: var(--input-bg);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  outline: none;
+  box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+.delete-btn {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  line-height: 1;
+  color: var(--del);
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.delete-btn:hover {
+  color: var(--del-hover);
+  background: var(--del-hover-bg);
+}
+
+/* ── Пустое состояние и футер ──────────── */
+
+.empty-state {
+  padding: 26px 0 30px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--faint);
+}
+
+.empty-state.hidden {
+  display: none;
+}
+
+.app-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--divider);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.link-btn {
+  background: none;
+  border: none;
+  font-size: 13px;
+  color: var(--muted);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.link-btn:hover {
+  color: var(--del-hover);
+}
+
+/* ── Адаптив для узких экранов (панель / телефон) ── */
+
+@media (max-width: 460px) {
+  body {
+    padding: 10px;
+  }
+
+  .app {
+    padding: 22px 16px 18px;
+    border-radius: 16px;
+  }
+
+  .app-header {
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  h1 {
+    font-size: 26px;
+  }
+
+  .todo-main {
+    flex-direction: column;
+  }
+
+  .due-field {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+
+  .add-btn {
+    padding: 12px 18px;
+  }
+
+  .filters {
+    flex-wrap: wrap;
+  }
+
+  .app-footer {
+    flex-wrap: wrap;
+  }
+}

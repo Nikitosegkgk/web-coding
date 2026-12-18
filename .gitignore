@@ -1,0 +1,11 @@
+# Системный мусор
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Временные и лог-файлы
+*.log
+*.tmp
+
+# Зависимости (появятся, когда дойдём до Node.js и npm)
+node_modules/

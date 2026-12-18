@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Погода — Проект №3</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌤️</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <div>
+        <span class="badge">Проект №3</span>
+        <h1>Погода</h1>
+      </div>
+      <button id="geoBtn" class="geo-btn" type="button" title="Погода по моему местоположению" aria-label="Моё местоположение">📍</button>
+    </header>
+
+    <form id="searchForm" class="search-form" autocomplete="off">
+      <div class="search-box">
+        <input
+          id="cityInput"
+          class="city-input"
+          type="text"
+          placeholder="Город, например Москва"
+          maxlength="60"
+          aria-label="Название города"
+          role="combobox"
+          aria-autocomplete="list"
+          aria-expanded="false"
+          aria-controls="citySuggestions"
+        >
+        <ul id="citySuggestions" class="suggestions hidden" role="listbox" aria-label="Подходящие города"></ul>
+      </div>
+      <button id="searchBtn" class="search-btn" type="button">Найти</button>
+    </form>
+
+    <p id="statusMessage" class="status hidden" role="status" aria-live="polite"></p>
+
+    <section id="weather" class="weather hidden" aria-live="polite">
+      <div class="current">
+        <div class="current-main">
+          <div id="currentIcon" class="current-icon" aria-hidden="true">☀️</div>
+          <div class="current-info">
+            <div id="cityName" class="city-name">—</div>
+            <div id="currentTemp" class="current-temp">—</div>
+            <div id="currentDesc" class="current-desc">—</div>
+          </div>
+        </div>
+
+        <div class="details">
+          <div class="detail">
+            <span class="detail-label">Ощущается</span>
+            <span id="feelsLike" class="detail-value">—</span>
+          </div>
+          <div class="detail">
+            <span class="detail-label">Влажность</span>
+            <span id="humidity" class="detail-value">—</span>
+          </div>
+          <div class="detail">
+            <span class="detail-label">Ветер</span>
+            <span id="wind" class="detail-value">—</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="forecast-wrap">
+        <div class="forecast-head">
+          <h2 class="forecast-title">На 5 дней</h2>
+          <span class="forecast-hint">клик по дню — подробности</span>
+        </div>
+        <div id="forecast" class="forecast"></div>
+        <div id="dayDetails" class="day-details hidden" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      Данные: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> · обновляется при поиске
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

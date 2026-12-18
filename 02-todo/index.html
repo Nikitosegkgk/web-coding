@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Мои дела — Todo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <div>
+        <span class="badge">Проект №2</span>
+        <h1>Мои дела</h1>
+      </div>
+      <div class="header-actions">
+        <span id="remainingBadge" class="remaining">0 активных</span>
+        <button id="themeToggle" class="theme-btn" type="button" title="Включить светлую тему" aria-label="Переключить тему">☀️</button>
+      </div>
+    </header>
+
+    <form id="todoForm" class="todo-form" autocomplete="off">
+      <div class="todo-main">
+        <input
+          id="todoInput"
+          class="todo-input"
+          type="text"
+          placeholder="Что нужно сделать?"
+          maxlength="120"
+          aria-label="Новая задача"
+        >
+        <button id="addBtn" class="add-btn" type="button">Добавить</button>
+      </div>
+      <label class="due-field">
+        <span class="due-label">Срок сдачи:</span>
+        <input
+          id="dueInput"
+          class="due-input"
+          type="datetime-local"
+          aria-label="Срок сдачи (необязательно)"
+          title="Можно не указывать"
+        >
+      </label>
+    </form>
+
+    <nav class="filters" aria-label="Фильтр задач">
+      <button class="filter-btn active" data-filter="all" type="button">Все</button>
+      <button class="filter-btn" data-filter="active" type="button">Активные</button>
+      <button class="filter-btn" data-filter="done" type="button">Готово</button>
+    </nav>
+
+    <ul id="todoList" class="todo-list"></ul>
+
+    <p id="emptyState" class="empty-state">Пока пусто. Добавь первое дело 👆</p>
+
+    <footer class="app-footer">
+      <span id="totalCount">Всего: 0</span>
+      <button id="clearDoneBtn" class="link-btn" type="button">Удалить выполненные</button>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

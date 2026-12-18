@@ -4,6 +4,7 @@
 // 2) forecast  — по координатам получаем погоду и прогноз
 const GEO_URL = "https://geocoding-api.open-meteo.com/v1/search";
 const FORECAST_URL = "https://api.open-meteo.com/v1/forecast";
+const UNIT_KEY = "weather-unit";
 
 // ── Ссылки на элементы ──────────────────────────────────
 const searchForm = document.getElementById("searchForm");
@@ -23,6 +24,9 @@ const humidityEl = document.getElementById("humidity");
 const windEl = document.getElementById("wind");
 const forecastEl = document.getElementById("forecast");
 const dayDetailsEl = document.getElementById("dayDetails");
+const unitCBtn = document.getElementById("unitC");
+const unitFBtn = document.getElementById("unitF");
+const currentUnitEl = document.getElementById("currentUnit");
 
 // ── Состояние ───────────────────────────────────────────
 let isLoading = false;
@@ -38,6 +42,11 @@ let activeSuggestion = -1;
 // Прогноз и выбранный день
 let days = [];
 let selectedDayIndex = null;
+
+// Погода в последних единицах и последние данные (чтобы перерисовать без запроса)
+let temperatureUnit = loadUnit(); // "C" | "F"
+let lastData = null;
+let lastPlaceName = "";
 
 // ── События поиска ──────────────────────────────────────
 
@@ -99,6 +108,10 @@ suggestionsEl.addEventListener("mousedown", (event) => event.preventDefault());
 cityInput.addEventListener("blur", () => hideSuggestions());
 
 geoBtn.addEventListener("click", searchMyLocation);
+
+// Переключатель единиц температуры (°C / °F)
+unitCBtn.addEventListener("click", () => setTemperatureUnit("C"));
+unitFBtn.addEventListener("click", () => setTemperatureUnit("F"));
 
 // Клик по карточке дня — открыть/закрыть подробности
 forecastEl.addEventListener("click", (event) => {
@@ -308,7 +321,7 @@ async function fetchForecastData(latitude, longitude) {
       "sunrise",
       "sunset",
     ].join(","),
-    hourly: "relative_humidity_2m",
+    hourly: "temperature_2m,relative_humidity_2m",
     wind_speed_unit: "ms",
     timezone: "auto",
     forecast_days: "5",
@@ -352,9 +365,13 @@ function renderWeather(data, placeName) {
   const current = data.current;
   const now = describeWeather(current.weather_code);
 
+  lastData = data;
+  lastPlaceName = placeName;
+
   cityNameEl.textContent = placeName;
   currentIconEl.textContent = now.icon;
   currentTempEl.textContent = formatTemp(current.temperature_2m);
+  currentUnitEl.textContent = temperatureUnit;
   currentDescEl.textContent = now.label;
   feelsLikeEl.textContent = formatTemp(current.apparent_temperature);
   humidityEl.textContent = Math.round(current.relative_humidity_2m) + "%";
@@ -414,6 +431,7 @@ function renderWeather(data, placeName) {
 // Собираем данные по дням в удобные объекты + средняя влажность за день
 function buildDays(data) {
   const humidityByDate = averageHumidityByDate(data.hourly);
+  const hourlyByDate = groupHourlyByDate(data.hourly);
   const daily = data.daily;
 
   return daily.time.map((dateStr, i) => ({
@@ -430,7 +448,28 @@ function buildDays(data) {
     sunrise: daily.sunrise ? daily.sunrise[i] : null,
     sunset: daily.sunset ? daily.sunset[i] : null,
     humidityAvg: humidityByDate.has(dateStr) ? humidityByDate.get(dateStr) : null,
+    hourly: hourlyByDate.has(dateStr) ? hourlyByDate.get(dateStr) : [],
   }));
+}
+
+// Почасовые температуры, сгруппированные по датам: Map("2026-12-18" → [{hour, temp}, ...])
+function groupHourlyByDate(hourly) {
+  const result = new Map();
+  if (!hourly || !hourly.time || !hourly.temperature_2m) return result;
+
+  hourly.time.forEach((timestamp, i) => {
+    const temp = hourly.temperature_2m[i];
+    if (temp == null) return;
+
+    const date = timestamp.slice(0, 10); // "2026-12-18T14:00" → "2026-12-18"
+    const hour = Number(timestamp.slice(11, 13));
+
+    if (!result.has(date)) result.set(date, []);
+    result.get(date).push({ hour, temp });
+  });
+
+  result.forEach((list) => list.sort((a, b) => a.hour - b.hour));
+  return result;
 }
 
 function averageHumidityByDate(hourly) {
@@ -550,8 +589,185 @@ function renderDayDetails(day) {
     grid.appendChild(cell);
   });
 
-  dayDetailsEl.append(head, grid);
+  dayDetailsEl.append(head, grid, renderHourlyChart(day));
   dayDetailsEl.classList.remove("hidden");
+}
+
+// ── Почасовой график температуры (SVG без библиотек) ────
+
+function renderHourlyChart(day) {
+  const section = document.createElement("div");
+  section.className = "hourly";
+
+  const head = document.createElement("div");
+  head.className = "hourly-head";
+
+  const title = document.createElement("span");
+  title.className = "hourly-title";
+  title.textContent = "Температура по часам";
+
+  const unitLabel = document.createElement("span");
+  unitLabel.className = "hourly-unit";
+  unitLabel.textContent = "°" + temperatureUnit;
+  head.append(title, unitLabel);
+
+  const scroll = document.createElement("div");
+  scroll.className = "hourly-scroll";
+  scroll.innerHTML = buildHourlyChartMarkup(day);
+
+  section.append(head, scroll);
+  return section;
+}
+
+function buildHourlyChartMarkup(day) {
+  const hourly = day.hourly || [];
+  if (hourly.length === 0) {
+    return '<p class="hourly-empty">Нет почасовых данных</p>';
+  }
+
+  // Геометрия графика в координатах viewBox
+  const W = 460;
+  const H = 176;
+  const left = 22;
+  const right = 16;
+  const top = 26;
+  const bottom = 32;
+  const plotW = W - left - right;
+  const plotH = H - top - bottom;
+  const baseY = top + plotH;
+
+  // °C → текущие единицы (°C или °F)
+  const values = hourly.map((point) => convertTemp(point.temp));
+
+  let min = Math.min(...values);
+  let max = Math.max(...values);
+  if (min === max) {
+    min -= 2;
+    max += 2;
+  }
+  const pad = (max - min) * 0.18;
+  const yMin = min - pad;
+  const yMax = max + pad;
+
+  const xOf = (i) => left + (hourly.length === 1 ? plotW / 2 : (i * plotW) / (hourly.length - 1));
+  const yOf = (v) => top + ((yMax - v) / (yMax - yMin)) * plotH;
+
+  const points = hourly.map((point, i) => [xOf(i), yOf(values[i])]);
+  const linePath = points
+    .map(([x, y], i) => (i === 0 ? "M" : "L") + x.toFixed(1) + " " + y.toFixed(1))
+    .join(" ");
+  const firstX = points[0][0].toFixed(1);
+  const lastX = points[points.length - 1][0].toFixed(1);
+  const areaPath =
+    `M${firstX} ${baseY} L` +
+    points.map(([x, y]) => x.toFixed(1) + " " + y.toFixed(1)).join(" L") +
+    ` L${lastX} ${baseY} Z`;
+
+  // Если выбран сегодняшний день — отметим текущий час пунктиром
+  let nowHour = null;
+  const now = new Date();
+  const todayStr =
+    now.getFullYear() +
+    "-" +
+    String(now.getMonth() + 1).padStart(2, "0") +
+    "-" +
+    String(now.getDate()).padStart(2, "0");
+  if (day.dateStr === todayStr) nowHour = now.getHours();
+
+  let nowIndex = -1;
+  if (nowHour !== null) nowIndex = hourly.findIndex((point) => point.hour === nowHour);
+
+  const parts = [];
+
+  // Горизонтальная сетка
+  [0, 0.5, 1].forEach((k) => {
+    const y = (top + plotH * k).toFixed(1);
+    parts.push(`<line class="chart-grid" x1="${left}" y1="${y}" x2="${W - right}" y2="${y}"/>`);
+  });
+
+  // Вертикальная пунктирная линия «сейчас»
+  if (nowIndex !== -1) {
+    const nx = points[nowIndex][0].toFixed(1);
+    parts.push(`<line class="chart-now" x1="${nx}" y1="${top - 6}" x2="${nx}" y2="${baseY}"/>`);
+  }
+
+  parts.push(`<path class="chart-area" d="${areaPath}"/>`);
+  parts.push(`<path class="chart-line" d="${linePath}"/>`);
+
+  // Точки и подписи каждые 3 часа
+  hourly.forEach((point, i) => {
+    const [x, y] = points[i];
+    const isNow = i === nowIndex;
+    parts.push(
+      `<circle class="chart-dot${isNow ? " now" : ""}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${isNow ? 4.5 : 2.8}"/>`
+    );
+
+    if (point.hour % 3 === 0) {
+      parts.push(
+        `<text class="chart-temp-label" x="${x.toFixed(1)}" y="${(y - 10).toFixed(1)}">${formatChartTemp(values[i])}</text>`
+      );
+      parts.push(
+        `<text class="chart-hour-label" x="${x.toFixed(1)}" y="${baseY + 18}">${String(point.hour).padStart(2, "0")}:00</text>`
+      );
+    }
+  });
+
+  const ariaLabel = `График температуры по часам: ${formatFullDate(day.dateStr)}`;
+
+  return (
+    `<svg class="hourly-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${ariaLabel}">` +
+    `<defs><linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1">` +
+    `<stop offset="0%" stop-color="#38bdf8" stop-opacity="0.35"/>` +
+    `<stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>` +
+    `</linearGradient></defs>` +
+    parts.join("") +
+    `</svg>`
+  );
+}
+
+// ── Единицы температуры (°C / °F) ───────────────────────
+
+function setTemperatureUnit(unit) {
+  if (unit === temperatureUnit) return;
+
+  temperatureUnit = unit;
+  saveUnit();
+  updateUnitButtons();
+  redrawForUnit();
+}
+
+function updateUnitButtons() {
+  const isC = temperatureUnit === "C";
+  unitCBtn.classList.toggle("active", isC);
+  unitCBtn.setAttribute("aria-pressed", String(isC));
+  unitFBtn.classList.toggle("active", !isC);
+  unitFBtn.setAttribute("aria-pressed", String(!isC));
+  currentUnitEl.textContent = temperatureUnit;
+}
+
+// Перерисовать последние данные в новых единицах, не запрашивая API заново
+function redrawForUnit() {
+  if (!lastData) return;
+
+  const keepDay = selectedDayIndex;
+  renderWeather(lastData, lastPlaceName);
+  if (keepDay !== null) selectDay(keepDay); // панель дня остаётся открытой
+}
+
+function saveUnit() {
+  try {
+    localStorage.setItem(UNIT_KEY, temperatureUnit);
+  } catch {
+    /* в песочнице превью хранилище недоступно */
+  }
+}
+
+function loadUnit() {
+  try {
+    return localStorage.getItem(UNIT_KEY) === "F" ? "F" : "C";
+  } catch {
+    return "C";
+  }
 }
 
 // ── Форматирование ──────────────────────────────────────
@@ -563,15 +779,32 @@ function formatDecimal(value) {
   return rounded.toFixed(1).replace(".", ",");
 }
 
-// Температура со знаком: +0,4°, 0°, −0,8°. Без «+0°» и «-0°».
-function formatTemp(value) {
-  if (value == null || Number.isNaN(Number(value))) return "—";
+// Перевод из °C (как отдаёт API) в выбранные единицы
+function convertTemp(celsius) {
+  return temperatureUnit === "F" ? (celsius * 9) / 5 + 32 : celsius;
+}
 
+// Форматирование уже переведённой температуры: +0,4°, 0°, −0,8°.
+function formatDisplayTemp(value) {
   const rounded = Math.round(Number(value) * 10) / 10;
   if (rounded === 0) return "0°";
 
   const sign = rounded > 0 ? "+" : "−"; // настоящий минус, не дефис
   return sign + formatDecimal(Math.abs(rounded)) + "°";
+}
+
+// Температура из °C в текущих единицах: +0,4°, 0°, −0,8°. Без «+0°» и «-0°».
+function formatTemp(celsius) {
+  if (celsius == null || Number.isNaN(Number(celsius))) return "—";
+  return formatDisplayTemp(convertTemp(Number(celsius)));
+}
+
+// Короткая подпись для графика: целые градусы со знаком
+function formatChartTemp(displayValue) {
+  const rounded = Math.round(displayValue);
+  if (rounded === 0) return "0°";
+  const sign = rounded > 0 ? "+" : "−";
+  return sign + Math.abs(rounded) + "°";
 }
 
 function timeOf(isoDateTime) {
@@ -654,4 +887,5 @@ function describeWeather(code) {
 // ── Старт ───────────────────────────────────────────────
 // Вызываем в самом конце: к этому моменту объявлены все переменные
 // и функции (иначе isLoading попадёт в «мёртвую зону» let).
+updateUnitButtons(); // показать сохранённые единицы (°C или °F)
 searchCity("Москва"); // сразу показываем погоду, чтобы не было пустого экрана

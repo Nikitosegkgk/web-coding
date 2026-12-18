@@ -14,7 +14,13 @@
         <span class="badge">Проект №3</span>
         <h1>Погода</h1>
       </div>
-      <button id="geoBtn" class="geo-btn" type="button" title="Погода по моему местоположению" aria-label="Моё местоположение">📍</button>
+      <div class="header-actions">
+        <div class="unit-toggle" role="group" aria-label="Единицы температуры">
+          <button id="unitC" class="unit-btn active" type="button" aria-pressed="true">°C</button>
+          <button id="unitF" class="unit-btn" type="button" aria-pressed="false">°F</button>
+        </div>
+        <button id="geoBtn" class="geo-btn" type="button" title="Погода по моему местоположению" aria-label="Моё местоположение">📍</button>
+      </div>
     </header>
 
     <form id="searchForm" class="search-form" autocomplete="off">
@@ -44,7 +50,10 @@
           <div id="currentIcon" class="current-icon" aria-hidden="true">☀️</div>
           <div class="current-info">
             <div id="cityName" class="city-name">—</div>
-            <div id="currentTemp" class="current-temp">—</div>
+            <div class="temp-line">
+              <span id="currentTemp" class="current-temp">—</span>
+              <span id="currentUnit" class="current-unit">C</span>
+            </div>
             <div id="currentDesc" class="current-desc">—</div>
           </div>
         </div>

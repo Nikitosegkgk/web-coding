@@ -91,6 +91,43 @@ h1 {
   color: var(--heading);
 }
 
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.unit-toggle {
+  display: flex;
+  padding: 3px;
+  border-radius: 11px;
+  background: rgba(15, 23, 42, 0.55);
+  border: 1px solid var(--input-border);
+}
+
+.unit-btn {
+  padding: 5px 9px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--muted);
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+
+.unit-btn:hover {
+  color: var(--text);
+}
+
+.unit-btn.active {
+  color: var(--accent-ink);
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+}
+
 .geo-btn {
   width: 38px;
   height: 38px;
@@ -323,11 +360,23 @@ h1 {
   word-break: break-word;
 }
 
+.temp-line {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+}
+
 .current-temp {
   font-size: 40px;
   font-weight: 700;
   line-height: 1.05;
   color: var(--heading);
+}
+
+.current-unit {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--muted);
 }
 
 .current-desc {
@@ -550,6 +599,107 @@ h1 {
   }
 }
 
+/* ── Почасовой график температуры ──────── */
+
+.hourly {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--divider);
+}
+
+.hourly-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.hourly-title {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.hourly-unit {
+  font-size: 11px;
+  color: var(--faint);
+}
+
+.hourly-scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 4px;
+}
+
+.hourly-scroll::-webkit-scrollbar {
+  height: 6px;
+}
+
+.hourly-scroll::-webkit-scrollbar-thumb {
+  background: var(--input-border);
+  border-radius: 999px;
+}
+
+.hourly-chart {
+  display: block;
+  width: 100%;
+  min-width: 440px;
+  height: auto;
+}
+
+.hourly-chart .chart-grid {
+  stroke: rgba(148, 163, 184, 0.16);
+  stroke-width: 1;
+}
+
+.hourly-chart .chart-now {
+  stroke: rgba(56, 189, 248, 0.55);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+}
+
+.hourly-chart .chart-area {
+  fill: url(#chartFill);
+}
+
+.hourly-chart .chart-line {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hourly-chart .chart-dot {
+  fill: #0b1120;
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+
+.hourly-chart .chart-dot.now {
+  fill: var(--accent);
+  stroke: #ffffff;
+  stroke-width: 2;
+}
+
+.hourly-chart .chart-temp-label {
+  fill: var(--text);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  text-anchor: middle;
+}
+
+.hourly-chart .chart-hour-label {
+  fill: var(--faint);
+  font-family: inherit;
+  font-size: 10px;
+  text-anchor: middle;
+}
+
 /* ── Футер ─────────────────────────────── */
 
 .app-footer {
@@ -615,6 +765,15 @@ h1 {
 
   .current-temp {
     font-size: 34px;
+  }
+
+  .current-unit {
+    font-size: 15px;
+  }
+
+  .unit-btn {
+    padding: 5px 7px;
+    font-size: 12px;
   }
 
   .detail {

@@ -275,6 +275,28 @@ h1 {
   color: var(--faint);
 }
 
+/* ── Предупреждение о локальном превью ─── */
+
+.notice {
+  margin-bottom: 14px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #1a1300;
+  background: #fcbc5c;
+}
+
+.notice.hidden {
+  display: none;
+}
+
+.notice a {
+  color: #2b1300;
+  font-weight: 700;
+  text-underline-offset: 2px;
+}
+
 /* ── Статус (загрузка / ошибка) ────────── */
 
 .status {

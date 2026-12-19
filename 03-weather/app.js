@@ -5,6 +5,17 @@
 const GEO_URL = "https://geocoding-api.open-meteo.com/v1/search";
 const FORECAST_URL = "https://api.open-meteo.com/v1/forecast";
 const UNIT_KEY = "weather-unit";
+const PLACE_KEY = "weather-place";       // последний выбранный/найденный город
+const GEO_AUTO_KEY = "weather-geo-auto"; // автоопределение уже пробовали
+
+// Запасной город, если местоположение определить не удалось
+const DEFAULT_PLACE = {
+  name: "Москва",
+  admin1: "",
+  country: "Россия",
+  latitude: 55.75204,
+  longitude: 37.61781,
+};
 
 // ── Ссылки на элементы ──────────────────────────────────
 const searchForm = document.getElementById("searchForm");
@@ -12,6 +23,7 @@ const cityInput = document.getElementById("cityInput");
 const searchBtn = document.getElementById("searchBtn");
 const geoBtn = document.getElementById("geoBtn");
 const suggestionsEl = document.getElementById("citySuggestions");
+const envNoticeEl = document.getElementById("envNotice");
 const statusEl = document.getElementById("statusMessage");
 const weatherEl = document.getElementById("weather");
 
@@ -283,6 +295,7 @@ async function showForecastForPlace(place) {
     if (requestId !== weatherRequestId) return;
 
     renderWeather(data, formatPlaceName(place));
+    savePlace(place); // запоминаем город, чтобы открыть его при следующем визите
     hideStatus();
   } catch (error) {
     console.error(error);
@@ -355,10 +368,131 @@ function searchMyLocation() {
     },
     (error) => {
       console.warn("Geolocation:", error.message);
-      showStatus("Не получилось определить местоположение — введи город вручную.", "error");
+      if (error.code === 1) {
+        showStatus(
+          "Доступ к геолокации запрещён. Разреши определение местоположения для этого сайта в настройках браузера или введи город вручную.",
+          "error"
+        );
+      } else if (error.code === 2) {
+        showStatus(
+          "Браузер не смог определить местоположение (возможно, выключены службы геолокации). Введи город вручную.",
+          "error"
+        );
+      } else {
+        showStatus("Не удалось определить местоположение вовремя — введи город вручную.", "error");
+      }
     },
-    { timeout: 10000 }
+    { timeout: 10000, maximumAge: 600000 }
   );
+}
+
+// ── Автоопределение города при открытии ─────────────────
+
+function getCurrentPosition(options) {
+  return new Promise((resolve, reject) => {
+    navigator.geolocation.getCurrentPosition(resolve, reject, options);
+  });
+}
+
+async function tryAutoLocate() {
+  showStatus("Определяем ваш город…", "loading");
+
+  try {
+    const position = await getCurrentPosition({ timeout: 10000, maximumAge: 600000 });
+    const { latitude, longitude } = position.coords;
+
+    showStatus("Определяем город…", "loading");
+    const place = await reverseGeocode(latitude, longitude);
+
+    if (place.name !== "Моё местоположение") cityInput.value = place.name;
+    await showForecastForPlace({ ...place, latitude, longitude });
+    return true;
+  } catch (error) {
+    console.warn("Автоопределение местоположения не удалось:", error && error.message ? error.message : error);
+    return false;
+  }
+}
+
+function savePlace(place) {
+  try {
+    localStorage.setItem(
+      PLACE_KEY,
+      JSON.stringify({
+        name: place.name,
+        admin1: place.admin1 || "",
+        country: place.country || "",
+        latitude: place.latitude,
+        longitude: place.longitude,
+      })
+    );
+  } catch {
+    /* хранилище недоступно (песочница превью) */
+  }
+}
+
+function loadPlace() {
+  try {
+    const raw = localStorage.getItem(PLACE_KEY);
+    if (!raw) return null;
+    const place = JSON.parse(raw);
+    if (!place || !place.name || typeof place.latitude !== "number" || typeof place.longitude !== "number") {
+      return null;
+    }
+    return place;
+  } catch {
+    return null;
+  }
+}
+
+function geoAutoTried() {
+  try {
+    return localStorage.getItem(GEO_AUTO_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
+function markGeoAutoTried() {
+  try {
+    localStorage.setItem(GEO_AUTO_KEY, "1");
+  } catch {
+    /* ignore */
+  }
+}
+
+function showPreviewNotice() {
+  envNoticeEl.innerHTML =
+    "Это локальная копия во встроенном превью: песочница блокирует запросы к погодным сервисам, " +
+    "поэтому поиск и геолокация здесь не работают. Открой опубликованную версию: " +
+    '<a href="https://nikitosegkgk.github.io/web-coding/03-weather/" target="_blank" rel="noopener">' +
+    "nikitosegkgk.github.io/web-coding/03-weather/</a>";
+  envNoticeEl.classList.remove("hidden");
+}
+
+async function initWeather() {
+  // В песочнице превью внешние запросы запрещены — объясняем, что делать
+  if (location.protocol === "oc-preview:") {
+    showPreviewNotice();
+    return;
+  }
+
+  // 1. В прошлый раз город уже выбрали — показываем его сразу
+  const saved = loadPlace();
+  if (saved) {
+    if (saved.name !== "Моё местоположение") cityInput.value = saved.name;
+    await showForecastForPlace(saved);
+    return;
+  }
+
+  // 2. Первый визит: один раз пробуем определить город автоматически
+  if (navigator.geolocation && !geoAutoTried()) {
+    markGeoAutoTried();
+    const located = await tryAutoLocate();
+    if (located) return;
+  }
+
+  // 3. Не получилось — показываем Москву
+  await showForecastForPlace(DEFAULT_PLACE);
 }
 
 // Координаты → название города.
@@ -957,4 +1091,4 @@ function describeWeather(code) {
 // Вызываем в самом конце: к этому моменту объявлены все переменные
 // и функции (иначе isLoading попадёт в «мёртвую зону» let).
 updateUnitButtons(); // показать сохранённые единицы (°C или °F)
-searchCity("Москва"); // сразу показываем погоду, чтобы не было пустого экрана
+initWeather(); // автоопределение города → прошлый город → Москва

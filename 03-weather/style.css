@@ -1,36 +1,36 @@
 /* ── Палитра ──────────────────────────────────────────── */
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
-  --bg: radial-gradient(circle at 15% 0%, #1e3a5f, #0b1120 60%);
-  --text: #e2e8f0;
-  --heading: #f8fafc;
-  --muted: #94a3b8;
-  --faint: #64748b;
+  --bg: radial-gradient(circle at 15% 0%, #ede4ff, #ffffff 58%);
+  --text: #1c1c26;
+  --heading: #0a0a0f;
+  --muted: #5d5d6c;
+  --faint: #8e8e9c;
 
-  --app-bg: rgba(15, 23, 42, 0.62);
-  --app-border: rgba(148, 163, 184, 0.18);
-  --app-shadow: 0 26px 70px rgba(0, 0, 0, 0.5);
+  --app-bg: rgba(255, 255, 255, 0.92);
+  --app-border: rgba(10, 10, 20, 0.08);
+  --app-shadow: 0 26px 70px rgba(108, 44, 244, 0.14);
 
-  --accent: #38bdf8;
-  --accent-2: #818cf8;
-  --accent-ink: #0b1120;
-  --focus-ring: rgba(56, 189, 248, 0.2);
+  --accent: #6c2cf4;
+  --accent-2: #9b5cff;
+  --accent-ink: #ffffff;
+  --focus-ring: rgba(108, 44, 244, 0.18);
 
-  --input-bg: rgba(15, 23, 42, 0.7);
-  --input-border: rgba(148, 163, 184, 0.28);
-  --input-text: #f1f5f9;
-  --placeholder: #64748b;
+  --input-bg: #ffffff;
+  --input-border: rgba(10, 10, 20, 0.14);
+  --input-text: #0f0f17;
+  --placeholder: #9a9aa8;
 
-  --card-bg: rgba(30, 41, 59, 0.6);
-  --card-border: rgba(148, 163, 184, 0.14);
+  --card-bg: #f8f7fb;
+  --card-border: rgba(10, 10, 20, 0.07);
 
-  --danger: #f87171;
-  --danger-bg: rgba(248, 113, 113, 0.1);
-  --danger-border: rgba(248, 113, 113, 0.3);
+  --danger: #d92d20;
+  --danger-bg: rgba(217, 45, 32, 0.08);
+  --danger-border: rgba(217, 45, 32, 0.25);
 
-  --divider: rgba(148, 163, 184, 0.14);
+  --divider: rgba(10, 10, 20, 0.08);
 }
 
 /* ── База ─────────────────────────────────────────────── */
@@ -80,9 +80,9 @@ body {
   font-size: 12px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #7dd3fc;
-  background: rgba(56, 189, 248, 0.12);
-  border: 1px solid rgba(56, 189, 248, 0.3);
+  color: #5b1fd6;
+  background: #ede4ff;
+  border: 1px solid rgba(108, 44, 244, 0.22);
 }
 
 h1 {
@@ -101,7 +101,7 @@ h1 {
   display: flex;
   padding: 3px;
   border-radius: 11px;
-  background: rgba(15, 23, 42, 0.55);
+  background: #f4f3f8;
   border: 1px solid var(--input-border);
 }
 
@@ -143,7 +143,8 @@ h1 {
 }
 
 .geo-btn:hover {
-  background: rgba(148, 163, 184, 0.12);
+  background: #ede4ff;
+  border-color: rgba(108, 44, 244, 0.35);
   transform: translateY(-2px);
 }
 
@@ -198,7 +199,7 @@ h1 {
 
 .search-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 22px rgba(56, 189, 248, 0.3);
+  box-shadow: 0 10px 22px rgba(108, 44, 244, 0.32);
 }
 
 .search-btn:active {
@@ -225,9 +226,9 @@ h1 {
   padding: 6px;
   margin: 0;
   border-radius: 12px;
-  background: #101b30;
+  background: #ffffff;
   border: 1px solid var(--input-border);
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 18px 40px rgba(10, 10, 20, 0.14);
   max-height: 252px;
   overflow-y: auto;
 }
@@ -257,7 +258,7 @@ h1 {
 
 .suggestion:hover,
 .suggestion.active {
-  background: rgba(56, 189, 248, 0.16);
+  background: #ede4ff;
 }
 
 .suggestion-name {
@@ -312,9 +313,9 @@ h1 {
 }
 
 .status.loading {
-  color: #7dd3fc;
-  background: rgba(56, 189, 248, 0.1);
-  border: 1px solid rgba(56, 189, 248, 0.25);
+  color: #5b1fd6;
+  background: #ede4ff;
+  border: 1px solid rgba(108, 44, 244, 0.22);
 }
 
 .status.error {
@@ -367,7 +368,7 @@ h1 {
   place-items: center;
   font-size: 40px;
   line-height: 1;
-  background: rgba(56, 189, 248, 0.1);
+  background: linear-gradient(135deg, #ede4ff, #ffe1f3);
   border-radius: 16px;
 }
 
@@ -419,7 +420,7 @@ h1 {
   gap: 3px;
   padding: 10px 8px;
   border-radius: 11px;
-  background: rgba(15, 23, 42, 0.45);
+  background: #ffffff;
   border: 1px solid var(--card-border);
   text-align: center;
 }
@@ -483,18 +484,18 @@ h1 {
 
 .forecast-day:hover {
   transform: translateY(-2px);
-  border-color: rgba(56, 189, 248, 0.4);
+  border-color: rgba(108, 44, 244, 0.4);
 }
 
 .forecast-day.today {
-  border-color: rgba(56, 189, 248, 0.45);
-  background: rgba(56, 189, 248, 0.1);
+  border-color: rgba(108, 44, 244, 0.4);
+  background: #ede4ff;
 }
 
 .forecast-day.selected {
   border-color: var(--accent);
-  background: rgba(56, 189, 248, 0.2);
-  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.25);
+  background: #ede4ff;
+  box-shadow: 0 0 0 2px rgba(108, 44, 244, 0.18);
 }
 
 .fday-name {
@@ -532,7 +533,7 @@ h1 {
   padding: 16px 14px 14px;
   border-radius: 14px;
   background: var(--card-bg);
-  border: 1px solid rgba(56, 189, 248, 0.3);
+  border: 1px solid rgba(108, 44, 244, 0.25);
   animation: fadeIn 0.2s ease;
 }
 
@@ -595,7 +596,7 @@ h1 {
   gap: 3px;
   padding: 10px;
   border-radius: 10px;
-  background: rgba(15, 23, 42, 0.45);
+  background: #ffffff;
   border: 1px solid var(--card-border);
 }
 
@@ -674,12 +675,12 @@ h1 {
 }
 
 .hourly-chart .chart-grid {
-  stroke: rgba(148, 163, 184, 0.16);
+  stroke: rgba(10, 10, 20, 0.08);
   stroke-width: 1;
 }
 
 .hourly-chart .chart-now {
-  stroke: rgba(56, 189, 248, 0.55);
+  stroke: rgba(108, 44, 244, 0.45);
   stroke-width: 1.5;
   stroke-dasharray: 4 4;
 }
@@ -697,7 +698,7 @@ h1 {
 }
 
 .hourly-chart .chart-dot {
-  fill: #0b1120;
+  fill: #ffffff;
   stroke: var(--accent);
   stroke-width: 2;
 }
@@ -728,7 +729,7 @@ h1 {
 }
 
 .hourly-chart .chart-precip-bar {
-  fill: rgba(129, 140, 248, 0.55);
+  fill: rgba(140, 164, 252, 0.8);
 }
 
 .hourly-chart .chart-precip-label {
@@ -739,7 +740,7 @@ h1 {
 }
 
 .hourly-chart .chart-precip-label.has-precip {
-  fill: #a5b4fc;
+  fill: #3f5fe0;
   font-weight: 700;
 }
 

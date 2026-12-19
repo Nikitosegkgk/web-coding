@@ -1,95 +1,96 @@
-/* ── Палитра: тёмная тема (по умолчанию) ────────────────
-   Все цвета собраны в переменные, чтобы темы менялись
-   одной строкой: <html data-theme="light">. */
+/* ── Палитра из макета PURRINTER 3D ─────────────────────
+   Светлая тема — по умолчанию, тёмная — [data-theme="dark"].
+   Фиолетовый #6C2CF4, сиреневый #8CA4FC,
+   янтарный #FCBC5C, розовый #FC64C4. */
 
 :root {
-  color-scheme: dark;
-  --bg: radial-gradient(circle at top left, #1e293b, #0b1120 65%);
-  --text: #e2e8f0;
-  --muted: #94a3b8;
-  --faint: #64748b;
-
-  --app-bg: rgba(30, 41, 59, 0.72);
-  --app-border: rgba(148, 163, 184, 0.16);
-  --app-shadow: 0 26px 70px rgba(0, 0, 0, 0.5);
-
-  --badge-text: #7dd3fc;
-  --badge-bg: rgba(56, 189, 248, 0.12);
-  --badge-border: rgba(56, 189, 248, 0.3);
-
-  --chip-bg: rgba(148, 163, 184, 0.12);
-  --chip-text: #cbd5e1;
-
-  --input-bg: rgba(15, 23, 42, 0.7);
-  --input-border: rgba(148, 163, 184, 0.25);
-  --input-text: #f1f5f9;
-  --placeholder: #64748b;
-
-  --accent: #38bdf8;
-  --accent-2: #818cf8;
-  --accent-ink: #0b1120;
-  --focus-ring: rgba(56, 189, 248, 0.18);
-
-  --item-bg: rgba(15, 23, 42, 0.55);
-  --item-border: rgba(148, 163, 184, 0.12);
-
-  --done: #64748b;
-  --del: #64748b;
-  --del-hover: #f87171;
-  --del-hover-bg: rgba(248, 113, 113, 0.12);
-
-  --divider: rgba(148, 163, 184, 0.12);
-  --scrollbar: rgba(148, 163, 184, 0.35);
-
-  --due: #7dd3fc;
-  --warn: #fbbf24;
-  --danger: #f87171;
-}
-
-/* ── Светлая тема ─────────────────────────────────────── */
-
-[data-theme="light"] {
   color-scheme: light;
-  --bg: radial-gradient(circle at top left, #dbeafe, #f8fafc 65%);
-  --text: #1e293b;
-  --muted: #64748b;
-  --faint: #94a3b8;
+  --bg: radial-gradient(circle at top left, #ede4ff, #ffffff 60%);
+  --text: #1c1c26;
+  --muted: #5d5d6c;
+  --faint: #8e8e9c;
 
-  --app-bg: rgba(255, 255, 255, 0.85);
-  --app-border: rgba(15, 23, 42, 0.08);
-  --app-shadow: 0 26px 70px rgba(15, 23, 42, 0.15);
+  --app-bg: #ffffff;
+  --app-border: rgba(10, 10, 20, 0.08);
+  --app-shadow: 0 26px 70px rgba(108, 44, 244, 0.14);
 
-  --badge-text: #0369a1;
-  --badge-bg: rgba(14, 165, 233, 0.1);
-  --badge-border: rgba(14, 165, 233, 0.3);
+  --badge-text: #5b1fd6;
+  --badge-bg: #ede4ff;
+  --badge-border: rgba(108, 44, 244, 0.22);
 
-  --chip-bg: rgba(15, 23, 42, 0.06);
-  --chip-text: #475569;
+  --chip-bg: #f4f3f8;
+  --chip-text: #4a4a5a;
 
   --input-bg: #ffffff;
-  --input-border: rgba(15, 23, 42, 0.15);
-  --input-text: #0f172a;
-  --placeholder: #94a3b8;
+  --input-border: rgba(10, 10, 20, 0.14);
+  --input-text: #0f0f17;
+  --placeholder: #9a9aa8;
 
-  --accent: #0ea5e9;
-  --accent-2: #6366f1;
-  --accent-ink: #0b1120;
-  --focus-ring: rgba(14, 165, 233, 0.2);
+  --accent: #6c2cf4;
+  --accent-2: #9b5cff;
+  --accent-ink: #ffffff;
+  --focus-ring: rgba(108, 44, 244, 0.18);
 
-  --item-bg: rgba(255, 255, 255, 0.9);
-  --item-border: rgba(15, 23, 42, 0.08);
+  --item-bg: #f8f7fb;
+  --item-border: rgba(10, 10, 20, 0.07);
 
-  --done: #94a3b8;
-  --del: #94a3b8;
-  --del-hover: #ef4444;
-  --del-hover-bg: rgba(239, 68, 68, 0.1);
+  --done: #8e8e9c;
+  --del: #8e8e9c;
+  --del-hover: #d92d20;
+  --del-hover-bg: rgba(217, 45, 32, 0.08);
 
-  --divider: rgba(15, 23, 42, 0.08);
-  --scrollbar: rgba(15, 23, 42, 0.2);
+  --divider: rgba(10, 10, 20, 0.08);
+  --scrollbar: rgba(10, 10, 20, 0.2);
 
-  --due: #0369a1;
-  --warn: #d97706;
-  --danger: #dc2626;
+  --due: #6c2cf4;
+  --warn: #b26a00;
+  --danger: #d92d20;
+}
+
+/* ── Тёмная тема ──────────────────────────────────────── */
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: radial-gradient(circle at top left, #2a1a5e, #050505 62%);
+  --text: #eceaf5;
+  --muted: #b8b4c8;
+  --faint: #8c8aa0;
+
+  --app-bg: rgba(25, 25, 25, 0.86);
+  --app-border: rgba(255, 255, 255, 0.1);
+  --app-shadow: 0 26px 70px rgba(0, 0, 0, 0.55);
+
+  --badge-text: #d9c8ff;
+  --badge-bg: rgba(108, 44, 244, 0.24);
+  --badge-border: rgba(140, 164, 252, 0.35);
+
+  --chip-bg: rgba(255, 255, 255, 0.08);
+  --chip-text: #cfcbe0;
+
+  --input-bg: rgba(10, 10, 12, 0.7);
+  --input-border: rgba(255, 255, 255, 0.16);
+  --input-text: #f5f3fb;
+  --placeholder: #8e8ea0;
+
+  --accent: #8f6bff;
+  --accent-2: #fc64c4;
+  --accent-ink: #ffffff;
+  --focus-ring: rgba(140, 164, 252, 0.25);
+
+  --item-bg: rgba(255, 255, 255, 0.05);
+  --item-border: rgba(255, 255, 255, 0.1);
+
+  --done: #7f7d92;
+  --del: #8e8ea0;
+  --del-hover: #ff7b81;
+  --del-hover-bg: rgba(255, 123, 129, 0.12);
+
+  --divider: rgba(255, 255, 255, 0.1);
+  --scrollbar: rgba(255, 255, 255, 0.25);
+
+  --due: #8ca4fc;
+  --warn: #fcbc5c;
+  --danger: #ff7b81;
 }
 
 /* ── База ─────────────────────────────────────────────── */
@@ -268,7 +269,7 @@ h1 {
 
 .add-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 22px rgba(56, 189, 248, 0.3);
+  box-shadow: 0 10px 22px rgba(108, 44, 244, 0.32);
 }
 
 .add-btn:active {

@@ -1,3 +1,7 @@
+/* Палитра из макета PURRINTER 3D:
+   фиолетовый #6C2CF4, сиреневый #8CA4FC,
+   янтарный #FCBC5C, розовый #FC64C4. */
+
 * {
   margin: 0;
   padding: 0;
@@ -10,20 +14,38 @@ body {
   place-items: center;
   padding: 24px;
   font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
-  background: radial-gradient(circle at top left, #1e293b, #0f172a 60%);
-  color: #e2e8f0;
+  background: radial-gradient(circle at 15% 0%, #ede4ff, #ffffff 58%);
+  color: #1c1c26;
 }
 
 .card {
+  position: relative;
+  overflow: hidden;
   width: 100%;
-  max-width: 520px;
-  padding: 40px 36px;
-  border-radius: 20px;
-  background: rgba(30, 41, 59, 0.75);
-  border: 1px solid rgba(148, 163, 184, 0.18);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  max-width: 540px;
+  padding: 44px 38px;
+  border-radius: 30px;
+  background: #050505;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 28px 70px rgba(108, 44, 244, 0.28);
   text-align: center;
-  backdrop-filter: blur(10px);
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  top: -230px;
+  right: -150px;
+  width: 460px;
+  height: 460px;
+  background: radial-gradient(circle, rgba(108, 44, 244, 0.62), rgba(252, 100, 196, 0.15) 48%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.card > * {
+  position: relative;
 }
 
 .badge {
@@ -31,46 +53,52 @@ body {
   margin-bottom: 18px;
   padding: 6px 14px;
   border-radius: 999px;
-  font-size: 13px;
+  font-size: 12px;
+  font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #7dd3fc;
-  background: rgba(56, 189, 248, 0.12);
-  border: 1px solid rgba(56, 189, 248, 0.3);
+  color: #ffffff;
+  background: #6c2cf4;
 }
 
 h1 {
   font-size: 38px;
   line-height: 1.15;
   margin-bottom: 14px;
+  color: #ffffff;
 }
 
 #name {
-  color: #1100ff;
+  background: linear-gradient(115deg, #8ca4fc, #c084fc 45%, #fc64c4);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .subtitle {
   font-size: 16px;
   line-height: 1.6;
-  color: #94a3b8;
+  color: #c9c9d6;
   margin-bottom: 28px;
 }
 
 .btn {
-  padding: 14px 30px;
+  padding: 15px 32px;
+  font-family: inherit;
   font-size: 16px;
   font-weight: 600;
-  color: #0f172a;
-  background: linear-gradient(135deg, #38bdf8, #818cf8);
+  color: #ffffff;
+  background: #6c2cf4;
   border: none;
-  border-radius: 12px;
+  border-radius: 13px;
   cursor: pointer;
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
 }
 
 .btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 12px 24px rgba(56, 189, 248, 0.3);
+  background: #5820d8;
+  box-shadow: 0 12px 26px rgba(108, 44, 244, 0.45);
 }
 
 .btn:active {
@@ -80,10 +108,25 @@ h1 {
 .counter {
   margin-top: 22px;
   font-size: 15px;
-  color: #94a3b8;
+  color: #c9c9d6;
 }
 
 .counter strong {
-  color: #f8fafc;
-  font-size: 18px;
+  color: #fcbc5c;
+  font-size: 19px;
+}
+
+@media (max-width: 460px) {
+  body {
+    padding: 12px;
+  }
+
+  .card {
+    padding: 34px 22px;
+    border-radius: 22px;
+  }
+
+  h1 {
+    font-size: 30px;
+  }
 }

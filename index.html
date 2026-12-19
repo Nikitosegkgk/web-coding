@@ -7,19 +7,27 @@
   <meta name="description" content="Портфолио веб-разработчика: лендинги, сайты-визитки, доработка и автоматизация. HTML, CSS, JavaScript — быстро и с проверкой результата.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧑‍💻</text></svg>">
   <style>
-    /* ── Палитра ──────────────────────────────────────── */
+    /* ── Палитра из макета PURRINTER 3D ───────────────── */
     :root {
-      color-scheme: dark;
-      --text: #e2e8f0;
-      --heading: #f8fafc;
-      --muted: #94a3b8;
-      --faint: #64748b;
-      --accent: #38bdf8;
-      --accent-2: #818cf8;
-      --accent-ink: #0b1120;
-      --line: rgba(148, 163, 184, 0.14);
-      --card: rgba(30, 41, 59, 0.62);
-      --card-border: rgba(148, 163, 184, 0.15);
+      color-scheme: light;
+      --bg: #ffffff;
+      --soft: #f4f3f8;
+      --heading: #0a0a0f;
+      --text: #1c1c26;
+      --muted: #5d5d6c;
+      --faint: #8e8e9c;
+      --line: rgba(10, 10, 20, 0.09);
+      --card: #ffffff;
+      --card-border: rgba(10, 10, 20, 0.09);
+
+      --violet: #6c2cf4;
+      --violet-deep: #5820d8;
+      --periwinkle: #8ca4fc;
+      --amber: #fcbc5c;
+      --pink: #fc64c4;
+      --black: #050505;
+
+      --radius-xl: 30px;
     }
 
     * {
@@ -37,11 +45,7 @@
       min-height: 100vh;
       font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
       color: var(--text);
-      background:
-        radial-gradient(circle at 15% 0%, rgba(30, 58, 95, 0.9), transparent 55%),
-        radial-gradient(circle at 90% 20%, rgba(49, 46, 129, 0.35), transparent 50%),
-        #0b1120;
-      background-attachment: fixed;
+      background: var(--bg);
       line-height: 1.5;
     }
 
@@ -62,7 +66,7 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(11, 17, 32, 0.78);
+      background: rgba(255, 255, 255, 0.86);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--line);
     }
@@ -87,11 +91,11 @@
     }
 
     .brand-dot {
-      width: 9px;
-      height: 9px;
+      width: 10px;
+      height: 10px;
       border-radius: 50%;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      box-shadow: 0 0 12px rgba(56, 189, 248, 0.8);
+      background: var(--violet);
+      box-shadow: 0 0 0 4px rgba(108, 44, 244, 0.16);
     }
 
     .brand-sub {
@@ -112,7 +116,7 @@
     }
 
     .nav a:hover {
-      color: var(--heading);
+      color: var(--violet);
     }
 
     .topbar-actions {
@@ -127,9 +131,9 @@
       height: 38px;
       place-items: center;
       font-size: 16px;
-      color: var(--text);
-      background: transparent;
-      border: 1px solid rgba(148, 163, 184, 0.28);
+      color: var(--heading);
+      background: #ffffff;
+      border: 1px solid var(--line);
       border-radius: 10px;
       cursor: pointer;
     }
@@ -148,28 +152,30 @@
       line-height: 1.2;
       text-decoration: none;
       border-radius: 13px;
-      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
     }
 
     .btn-primary {
-      color: var(--accent-ink);
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #ffffff;
+      background: var(--violet);
     }
 
     .btn-primary:hover {
       transform: translateY(-2px);
-      box-shadow: 0 12px 26px rgba(56, 189, 248, 0.32);
+      background: var(--violet-deep);
+      box-shadow: 0 12px 26px rgba(108, 44, 244, 0.35);
     }
 
     .btn-ghost {
-      color: var(--text);
-      background: rgba(148, 163, 184, 0.08);
-      border: 1px solid rgba(148, 163, 184, 0.26);
+      color: var(--heading);
+      background: #ffffff;
+      border: 1px solid var(--line);
     }
 
     .btn-ghost:hover {
       transform: translateY(-2px);
-      border-color: rgba(56, 189, 248, 0.55);
+      color: var(--violet);
+      border-color: var(--violet);
     }
 
     .btn-small {
@@ -178,27 +184,49 @@
       border-radius: 10px;
     }
 
-    /* ── Hero ─────────────────────────────────────────── */
+    /* ── Hero: чёрный блок как в макете ───────────────── */
 
     .hero {
+      position: relative;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding-block: 84px 48px;
+      margin-top: 24px;
+      padding: 80px 40px 56px;
       text-align: center;
+      background: var(--black);
+      border-radius: var(--radius-xl);
+      color: #ffffff;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: -320px;
+      right: -160px;
+      width: 640px;
+      height: 640px;
+      background: radial-gradient(circle, rgba(108, 44, 244, 0.6), rgba(252, 100, 196, 0.16) 45%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero > * {
+      position: relative;
     }
 
     .badge {
       display: inline-block;
       margin-bottom: 20px;
-      padding: 5px 14px;
+      padding: 6px 15px;
       border-radius: 999px;
       font-size: 12px;
+      font-weight: 600;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #7dd3fc;
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: #ffffff;
+      background: var(--violet);
     }
 
     h1 {
@@ -207,11 +235,11 @@
       font-size: clamp(34px, 6vw, 58px);
       line-height: 1.08;
       letter-spacing: -0.02em;
-      color: var(--heading);
+      color: #ffffff;
     }
 
     .grad {
-      background: linear-gradient(120deg, #38bdf8, #818cf8 55%, #c084fc);
+      background: linear-gradient(115deg, #8ca4fc 0%, #c084fc 45%, #fc64c4 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
@@ -222,7 +250,7 @@
       margin-bottom: 28px;
       font-size: 17px;
       line-height: 1.65;
-      color: var(--muted);
+      color: #c9c9d6;
     }
 
     .hero-actions {
@@ -230,14 +258,25 @@
       flex-wrap: wrap;
       justify-content: center;
       gap: 12px;
-      margin-bottom: 44px;
+      margin-bottom: 46px;
+    }
+
+    .hero .btn-ghost {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .hero .btn-ghost:hover {
+      color: var(--amber);
+      border-color: var(--amber);
     }
 
     .stats {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 14px;
+      gap: 18px;
     }
 
     .stat {
@@ -245,12 +284,31 @@
       flex-direction: column;
       align-items: center;
       gap: 2px;
-      min-width: 150px;
+      min-width: 156px;
       padding: 16px 22px;
-      border-radius: 16px;
-      background: rgba(30, 41, 59, 0.55);
-      border: 1px solid var(--card-border);
-      backdrop-filter: blur(8px);
+      color: var(--heading);
+      border-radius: 18px;
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.32);
+      transition: transform 0.2s ease;
+    }
+
+    .stat:nth-child(1) {
+      background: var(--periwinkle);
+      transform: rotate(-2deg);
+    }
+
+    .stat:nth-child(2) {
+      background: var(--amber);
+      transform: rotate(1.5deg);
+    }
+
+    .stat:nth-child(3) {
+      background: var(--pink);
+      transform: rotate(-1deg);
+    }
+
+    .stat:hover {
+      transform: rotate(0deg) translateY(-3px);
     }
 
     .stat strong {
@@ -260,13 +318,14 @@
 
     .stat span {
       font-size: 12.5px;
-      color: var(--muted);
+      font-weight: 500;
+      color: rgba(10, 10, 15, 0.72);
     }
 
     /* ── Секции ───────────────────────────────────────── */
 
     .section {
-      padding-block: 52px;
+      padding-block: 56px;
     }
 
     .section-head {
@@ -278,10 +337,10 @@
       display: inline-block;
       margin-bottom: 10px;
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--accent);
+      color: var(--violet);
     }
 
     h2 {
@@ -306,9 +365,8 @@
     .card {
       background: var(--card);
       border: 1px solid var(--card-border);
-      border-radius: 20px;
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.28);
-      backdrop-filter: blur(10px);
+      border-radius: 22px;
+      box-shadow: 0 16px 40px rgba(15, 15, 35, 0.06);
     }
 
     /* ── Услуги ───────────────────────────────────────── */
@@ -322,12 +380,13 @@
       flex-direction: column;
       gap: 10px;
       padding: 24px 22px;
-      transition: transform 0.18s ease, border-color 0.18s ease;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
     }
 
     .service:hover {
       transform: translateY(-4px);
-      border-color: rgba(56, 189, 248, 0.4);
+      border-color: rgba(108, 44, 244, 0.45);
+      box-shadow: 0 20px 44px rgba(108, 44, 244, 0.12);
     }
 
     .icon {
@@ -338,7 +397,23 @@
       margin-bottom: 4px;
       font-size: 23px;
       border-radius: 13px;
-      background: rgba(56, 189, 248, 0.12);
+      background: #ede4ff;
+    }
+
+    .service:nth-child(1) .icon {
+      background: #ede4ff;
+    }
+
+    .service:nth-child(2) .icon {
+      background: #e3eaff;
+    }
+
+    .service:nth-child(3) .icon {
+      background: #fff1d6;
+    }
+
+    .service:nth-child(4) .icon {
+      background: #ffe1f3;
     }
 
     .service h3 {
@@ -355,12 +430,32 @@
 
     .tag {
       width: fit-content;
-      padding: 4px 10px;
+      padding: 4px 11px;
       font-size: 11.5px;
-      color: #7dd3fc;
-      background: rgba(56, 189, 248, 0.1);
-      border: 1px solid rgba(56, 189, 248, 0.25);
+      font-weight: 600;
+      color: var(--violet-deep);
+      background: #ede4ff;
       border-radius: 999px;
+    }
+
+    .service:nth-child(1) .tag {
+      color: #5b1fd6;
+      background: #ede4ff;
+    }
+
+    .service:nth-child(2) .tag {
+      color: #3451c9;
+      background: #e3eaff;
+    }
+
+    .service:nth-child(3) .tag {
+      color: #8a5600;
+      background: #fff1d6;
+    }
+
+    .service:nth-child(4) .tag {
+      color: #b31f7d;
+      background: #ffe1f3;
     }
 
     /* ── Проекты ──────────────────────────────────────── */
@@ -379,15 +474,15 @@
 
     .project:hover {
       transform: translateY(-4px);
-      border-color: rgba(56, 189, 248, 0.4);
-      box-shadow: 0 22px 50px rgba(56, 189, 248, 0.12);
+      border-color: rgba(108, 44, 244, 0.45);
+      box-shadow: 0 22px 48px rgba(108, 44, 244, 0.14);
     }
 
     .project-shot {
       display: block;
       aspect-ratio: 16 / 10;
       overflow: hidden;
-      background: #0b1120;
+      background: #0a0a0a;
       border-bottom: 1px solid var(--line);
     }
 
@@ -426,6 +521,7 @@
 
     .num {
       font-size: 12px;
+      font-weight: 700;
       letter-spacing: 0.08em;
       color: var(--faint);
     }
@@ -446,8 +542,8 @@
     .chips span {
       padding: 3px 9px;
       font-size: 11.5px;
-      color: #cbd5e1;
-      background: rgba(148, 163, 184, 0.12);
+      color: #4a4a5a;
+      background: var(--soft);
       border-radius: 7px;
     }
 
@@ -461,7 +557,7 @@
     }
 
     .link-primary {
-      color: var(--accent);
+      color: var(--violet);
       text-decoration: none;
     }
 
@@ -477,10 +573,51 @@
     }
 
     .link-muted:hover {
-      color: var(--text);
+      color: var(--heading);
     }
 
-    /* ── Процесс ──────────────────────────────────────── */
+    /* ── Процесс: тёмная панель ───────────────────────── */
+
+    #process {
+      padding-block: 24px;
+    }
+
+    .process-panel {
+      position: relative;
+      overflow: hidden;
+      padding: 44px 34px;
+      background: var(--black);
+      border-radius: var(--radius-xl);
+      color: #ffffff;
+    }
+
+    .process-panel::before {
+      content: "";
+      position: absolute;
+      bottom: -340px;
+      left: -160px;
+      width: 560px;
+      height: 560px;
+      background: radial-gradient(circle, rgba(108, 44, 244, 0.55), transparent 68%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .process-panel > * {
+      position: relative;
+    }
+
+    #process .eyebrow {
+      color: var(--periwinkle);
+    }
+
+    #process h2 {
+      color: #ffffff;
+    }
+
+    #process .section-head p {
+      color: #c9c9d6;
+    }
 
     .steps {
       display: grid;
@@ -494,8 +631,8 @@
       flex-direction: column;
       gap: 8px;
       padding: 22px 20px;
-      background: rgba(30, 41, 59, 0.5);
-      border: 1px solid rgba(148, 163, 184, 0.13);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 18px;
     }
 
@@ -506,48 +643,68 @@
       height: 30px;
       font-size: 14px;
       font-weight: 700;
-      color: var(--accent-ink);
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #ffffff;
+      background: var(--violet);
       border-radius: 9px;
+    }
+
+    #process .step:nth-child(2) .step-num {
+      color: var(--heading);
+      background: var(--periwinkle);
+    }
+
+    #process .step:nth-child(3) .step-num {
+      color: var(--heading);
+      background: var(--amber);
+    }
+
+    #process .step:nth-child(4) .step-num {
+      color: var(--heading);
+      background: var(--pink);
     }
 
     .step h3 {
       font-size: 17px;
-      color: var(--heading);
+      color: #ffffff;
     }
 
     .step p {
       font-size: 13.5px;
       line-height: 1.55;
-      color: var(--muted);
+      color: #c9c9d6;
     }
 
-    /* ── Контакты ─────────────────────────────────────── */
+    /* ── Контакты: фиолетовая панель ──────────────────── */
 
     .contact-card {
       position: relative;
       overflow: hidden;
-      padding: 44px 36px;
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(129, 140, 248, 0.12) 55%, rgba(30, 41, 59, 0.7));
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      border-radius: 24px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      padding: 46px 38px;
+      background: linear-gradient(135deg, #6c2cf4 0%, #7c3aed 45%, #9b5cff 100%);
+      border-radius: var(--radius-xl);
+      color: #ffffff;
+      box-shadow: 0 26px 60px rgba(108, 44, 244, 0.3);
     }
 
     .contact-card::before {
       content: "";
       position: absolute;
-      top: -120px;
-      right: -80px;
-      width: 320px;
-      height: 320px;
-      background: radial-gradient(circle, rgba(56, 189, 248, 0.25), transparent 65%);
+      top: -140px;
+      right: -70px;
+      width: 360px;
+      height: 360px;
+      background: radial-gradient(circle, rgba(252, 100, 196, 0.5), transparent 65%);
       border-radius: 50%;
       pointer-events: none;
     }
 
+    .contact-card .eyebrow {
+      color: var(--amber);
+    }
+
     .contact-card h2 {
       margin-bottom: 10px;
+      color: #ffffff;
     }
 
     .contact-card > p {
@@ -556,7 +713,7 @@
       margin-bottom: 24px;
       font-size: 15.5px;
       line-height: 1.6;
-      color: #cbd5e1;
+      color: #e6defc;
     }
 
     .contact-links {
@@ -572,16 +729,16 @@
       gap: 12px;
       padding: 14px 16px;
       text-decoration: none;
-      background: rgba(11, 17, 32, 0.55);
-      border: 1px solid rgba(148, 163, 184, 0.18);
+      background: rgba(8, 6, 16, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 14px;
       transition: border-color 0.15s ease, transform 0.15s ease, background 0.15s ease;
     }
 
     .contact-link:hover {
       transform: translateY(-2px);
-      background: rgba(11, 17, 32, 0.75);
-      border-color: rgba(56, 189, 248, 0.5);
+      background: rgba(8, 6, 16, 0.78);
+      border-color: var(--amber);
     }
 
     .contact-icon {
@@ -592,7 +749,19 @@
       height: 38px;
       font-size: 18px;
       border-radius: 11px;
-      background: rgba(56, 189, 248, 0.12);
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .contact-link:nth-child(1) .contact-icon {
+      background: rgba(252, 188, 92, 0.25);
+    }
+
+    .contact-link:nth-child(2) .contact-icon {
+      background: rgba(140, 164, 252, 0.32);
+    }
+
+    .contact-link:nth-child(3) .contact-icon {
+      background: rgba(252, 100, 196, 0.26);
     }
 
     .contact-text {
@@ -604,12 +773,12 @@
 
     .contact-link strong {
       font-size: 13px;
-      color: var(--heading);
+      color: #ffffff;
     }
 
     .contact-link small {
       font-size: 12.5px;
-      color: var(--muted);
+      color: #cdc4e6;
       overflow-wrap: anywhere;
     }
 
@@ -620,7 +789,7 @@
       flex-wrap: wrap;
       justify-content: space-between;
       gap: 8px 16px;
-      padding-block: 22px 34px;
+      padding-block: 24px 36px;
       font-size: 12.5px;
       color: var(--faint);
     }
@@ -631,7 +800,7 @@
     }
 
     .footer a:hover {
-      color: var(--accent);
+      color: var(--violet);
     }
 
     /* ── Адаптив ──────────────────────────────────────── */
@@ -650,14 +819,16 @@
         flex-direction: column;
         gap: 0;
         padding: 8px 24px 14px;
-        background: rgba(11, 17, 32, 0.97);
+        background: #ffffff;
         border-bottom: 1px solid var(--line);
+        box-shadow: 0 18px 30px rgba(10, 10, 20, 0.08);
       }
 
       .nav.open a {
         padding: 12px 0;
         font-size: 15px;
-        border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+        color: var(--text);
+        border-bottom: 1px solid var(--line);
       }
 
       .nav.open a:last-child {
@@ -675,11 +846,16 @@
       }
 
       .hero {
-        padding-block: 52px 36px;
+        padding: 52px 20px 40px;
+        margin-top: 16px;
       }
 
       .section {
         padding-block: 38px;
+      }
+
+      #process {
+        padding-block: 12px;
       }
 
       .brand-sub {
@@ -693,6 +869,10 @@
 
       .stat strong {
         font-size: 17px;
+      }
+
+      .process-panel {
+        padding: 30px 20px;
       }
 
       .contact-card {
@@ -793,7 +973,7 @@
 
       <div class="grid projects-grid">
         <article class="card project">
-          <a class="project-shot" href="01-first-page/index.html" aria-label="Открыть проект «Первая страница»">
+          <a class="project-shot" href="https://nikitosegkgk.github.io/web-coding/01-first-page/index.html" target="_blank" rel="noopener" aria-label="Открыть проект «Первая страница»">
             <img src="assets/preview-first-page.jpg" alt="Превью проекта «Первая страница»" loading="lazy">
           </a>
           <div class="project-body">
@@ -804,14 +984,14 @@
             <p>Статичная страница с приветствием, градиентной кнопкой и счётчиком кликов на JavaScript.</p>
             <div class="chips"><span>HTML</span><span>CSS</span><span>JS</span></div>
             <div class="project-links">
-              <a class="link-primary" href="01-first-page/index.html" target="_blank" rel="noopener">Открыть сайт ↗</a>
+              <a class="link-primary" href="https://nikitosegkgk.github.io/web-coding/01-first-page/index.html" target="_blank" rel="noopener">Открыть сайт ↗</a>
               <a class="link-muted" href="https://github.com/Nikitosegkgk/web-coding/tree/main/01-first-page" target="_blank" rel="noopener">Исходники</a>
             </div>
           </div>
         </article>
 
         <article class="card project">
-          <a class="project-shot" href="02-todo/index.html" aria-label="Открыть проект «Мои дела»">
+          <a class="project-shot" href="https://nikitosegkgk.github.io/web-coding/02-todo/index.html" target="_blank" rel="noopener" aria-label="Открыть проект «Мои дела»">
             <img src="assets/preview-todo.jpg" alt="Превью проекта «Мои дела» — Todo-лист" loading="lazy">
           </a>
           <div class="project-body">
@@ -822,14 +1002,14 @@
             <p>Todo-лист с дедлайнами и обратным отсчётом, фильтрами, редактированием и тёмной/светлой темой. Данные сохраняются в браузере.</p>
             <div class="chips"><span>HTML</span><span>CSS</span><span>JS</span><span>localStorage</span></div>
             <div class="project-links">
-              <a class="link-primary" href="02-todo/index.html" target="_blank" rel="noopener">Открыть сайт ↗</a>
+              <a class="link-primary" href="https://nikitosegkgk.github.io/web-coding/02-todo/index.html" target="_blank" rel="noopener">Открыть сайт ↗</a>
               <a class="link-muted" href="https://github.com/Nikitosegkgk/web-coding/tree/main/02-todo" target="_blank" rel="noopener">Исходники</a>
             </div>
           </div>
         </article>
 
         <article class="card project">
-          <a class="project-shot" href="03-weather/index.html" aria-label="Открыть проект «Погода»">
+          <a class="project-shot" href="https://nikitosegkgk.github.io/web-coding/03-weather/index.html" target="_blank" rel="noopener" aria-label="Открыть проект «Погода»">
             <img src="assets/preview-weather.jpg" alt="Превью проекта «Погода» — прогноз и почасовой график" loading="lazy">
           </a>
           <div class="project-body">
@@ -840,7 +1020,7 @@
             <p>Поиск городов с подсказками, прогноз на 5 дней, почасовой SVG-график с осадками, °C/°F и геолокация. Данные — Open-Meteo и BigDataCloud.</p>
             <div class="chips"><span>HTML</span><span>CSS</span><span>JS</span><span>Fetch API</span><span>SVG</span></div>
             <div class="project-links">
-              <a class="link-primary" href="03-weather/index.html" target="_blank" rel="noopener">Открыть сайт ↗</a>
+              <a class="link-primary" href="https://nikitosegkgk.github.io/web-coding/03-weather/index.html" target="_blank" rel="noopener">Открыть сайт ↗</a>
               <a class="link-muted" href="https://github.com/Nikitosegkgk/web-coding/tree/main/03-weather" target="_blank" rel="noopener">Исходники</a>
             </div>
           </div>
@@ -849,34 +1029,36 @@
     </section>
 
     <section id="process" class="section container">
-      <div class="section-head">
-        <span class="eyebrow">Процесс</span>
-        <h2>Как я работаю</h2>
-        <p>Прозрачно и небольшими шагами — вы видите результат на каждом этапе.</p>
-      </div>
+      <div class="process-panel">
+        <div class="section-head">
+          <span class="eyebrow">Процесс</span>
+          <h2>Как я работаю</h2>
+          <p>Прозрачно и небольшими шагами — вы видите результат на каждом этапе.</p>
+        </div>
 
-      <ol class="steps">
-        <li class="step">
-          <span class="step-num">1</span>
-          <h3>Бриф</h3>
-          <p>15 минут в переписке: что за задача, для кого, какие сроки и ориентир по бюджету.</p>
-        </li>
-        <li class="step">
-          <span class="step-num">2</span>
-          <h3>Первая версия</h3>
-          <p>Собираю рабочий прототип и показываю на реальном адресе — можно сразу открыть и потыкать.</p>
-        </li>
-        <li class="step">
-          <span class="step-num">3</span>
-          <h3>Правки</h3>
-          <p>Вносим изменения по вашим комментариям, пока результат не устроит.</p>
-        </li>
-        <li class="step">
-          <span class="step-num">4</span>
-          <h3>Публикация</h3>
-          <p>Выкладываю на хостинг, передаю ссылку и исходники. При необходимости — короткая инструкция по правкам.</p>
-        </li>
-      </ol>
+        <ol class="steps">
+          <li class="step">
+            <span class="step-num">1</span>
+            <h3>Бриф</h3>
+            <p>15 минут в переписке: что за задача, для кого, какие сроки и ориентир по бюджету.</p>
+          </li>
+          <li class="step">
+            <span class="step-num">2</span>
+            <h3>Первая версия</h3>
+            <p>Собираю рабочий прототип и показываю на реальном адресе — можно сразу открыть и потыкать.</p>
+          </li>
+          <li class="step">
+            <span class="step-num">3</span>
+            <h3>Правки</h3>
+            <p>Вносим изменения по вашим комментариям, пока результат не устроит.</p>
+          </li>
+          <li class="step">
+            <span class="step-num">4</span>
+            <h3>Публикация</h3>
+            <p>Выкладываю на хостинг, передаю ссылку и исходники. При необходимости — короткая инструкция по правкам.</p>
+          </li>
+        </ol>
+      </div>
     </section>
 
     <section id="contact" class="section container">
